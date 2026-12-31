@@ -21,12 +21,46 @@
     "scope": "ArcEstimate B for B>=1, for the target intervals of Criterion.lean."
   },
   {
+    "id": "gcd-sharp",
+    "entry": "lean/core/FreqSharp.lean",
+    "declaration": "GN53.Full.Freq.gcd_sum_subexp",
+    "status": "lean",
+    "scope": "For each eta>0 and all sufficiently large M, the double sum of gcd(a,b)/sqrt(ab) over a set S of at most M positive integers is at most |S| exp(eta sqrt(log M))."
+  },
+  {
+    "id": "scalar",
+    "entry": "lean/core/SieveFinal.lean",
+    "declaration": "GN53.Full.Sieve.scalar_closed",
+    "status": "lean",
+    "scope": "Ledger.ScalarSieve B for every natural B>=1."
+  },
+  {
+    "id": "supply",
+    "entry": "lean/core/FullChain.lean",
+    "declaration": "GN53.Full.fullSupply",
+    "status": "lean",
+    "scope": "Supply B for B>=1. Subpools must meet the size and Room hypotheses of Finish.lean."
+  },
+  {
+    "id": "expansion",
+    "entry": "lean/core/FullChain.lean",
+    "declaration": "GN53.Full.fullExpansion",
+    "status": "lean",
+    "scope": "Expansion B for B>=1, extending a bounded independent separated set under residual size and Room hypotheses."
+  },
+  {
     "id": "reduction",
-    "entry": "lean/core/Combine.lean",
-    "declaration": "GN53.Full.Ledger.main",
-    "status": "conditional",
-    "requires": ["GN53.Full.Ledger.ScalarSieve B"],
-    "scope": "B>=1, C natural. Existence equivalence in the large-pool window defined by GN53.Full.Reduction. Does not transform every independent set into a valid set."
+    "entry": "lean/core/FullChain.lean",
+    "declaration": "GN53.Full.fullReduction",
+    "status": "lean",
+    "scope": "Reduction B C for B>=1 and natural C. The witnesses in the two existence statements may differ."
+  },
+  {
+    "id": "real-window",
+    "entry": "lean/core/FullChain.lean",
+    "declaration": "GN53.Full.realWindow",
+    "status": "lean",
+    "scope": "Fixed integer B>=1 and real C. For sufficiently large d, Instance Q N Delta, m=|Q|>=K(B+1)^d and d^2(d-1)Delta<=d^2 m+C Delta imply Goal iff Binary."
   },
   {
     "id": "ternary-six",

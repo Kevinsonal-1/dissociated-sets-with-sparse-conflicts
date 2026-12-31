@@ -30,13 +30,17 @@ This standard-library check prints an obstruction for each triple and verifies t
 | How large a common-residue pool suffices? | Lean proof with a cubic degree-cost term $32 B\Delta d^3$ and an exponential size condition | [AverageDegree](lean/baseline/AverageDegree.lean) · [BridgeWords](lean/baseline/BridgeWords.lean) |
 | How large is the GCD kernel sum with denominator $\max(a,b)$? | Lean proof of $\log D(b^t)=o(\sqrt{t})$ for each fixed integer $b>1$ | [PeelD](lean/core/PeelD.lean) |
 | Can short-arc covariances be controlled? | Lean proof for the target arcs and nonzero integer frequencies | [Arc](lean/core/Arc.lean) |
-| When do pairwise tests decide existence of a fully separated independent set? | **Conditional** on `GN53.Full.Ledger.ScalarSieve B` in this snapshot | [Combine](lean/core/Combine.lean) · [Scope](docs/results.md#conditional-reduction) |
+| Can we also handle the GCD kernel with denominator $\sqrt{ab}$? | Lean proof with factor $\exp(\eta\sqrt{\log M})$ for each $\eta>0$ and sufficiently large $M$ | [FreqSharp](lean/core/FreqSharp.lean) |
+| Does the scalar sieve supply the pools for extension? | Lean proof for every integer $B\ge1$ | [SieveFinal](lean/core/SieveFinal.lean) |
+| When do pairwise tests decide existence of a fully separated independent set? | Lean proof in the [large-pool window](docs/results.md#reduction) for any fixed real $C$ | [FullChain](lean/core/FullChain.lean) |
 
-**Review snapshot.** The sources have prior Lean compilation records. The general reduction still requires an explicit hypothesis. This collection makes no claim to resolve Goldbach or the original GN53 problem. No external peer review or priority certification is implied.
+For fixed $B\ge1$ and real $C$, take sufficiently large $d$ and a normalized real instance with $m\ge K(B+1)^d$ and $d^2(d-1)\Delta\le d^2m+C\Delta$. A graph-independent $d$-set passing all pair tests exists exactly when a fully separated independent $d$-set exists. The witnesses may differ. See [the exact hypotheses](docs/results.md#reduction).
+
+The proof supplies its own scalar sieve. Goldbach and the original GN53 problem remain outside this conclusion. No external peer review or priority certification is implied.
 
 ## Reuse and verification
 
-- [Verification guide](verification/README.md) gives the pinned environment and replay commands for two separate module trees. Start with `python tools/replay.py core --target PeelD --plan`.
+- [Verification guide](verification/README.md) gives the pinned environment and replay commands for two separate module trees. Start with `python tools/replay.py core --target FullChain --plan`.
 - [Theorem records](data/results.json) pair a mathematical scope with a source path and declaration. [Module records](verification/modules.json) give SHA-256 digests, dependencies and recorded axiom queries.
 - [Research questions](docs/questions.md) separate open mathematical problems from missing formal proofs.
 - [Source notes](SOURCES.md) document the parent archive, related work, AI assistance and rights. Cite a specific commit and declaration using [CITATION.cff](CITATION.cff).

@@ -12,7 +12,7 @@ Kevinsonal-1 maintains this snapshot. OpenAI Codex assisted with mathematical ex
 ## Related work
 
 - [Erdős problem 963](https://www.erdosproblems.com/963) provides context for dissociated subsets. A [public proof project](https://github.com/1337isnot1337/solved-conjectures/blob/bc0b7980d26fc82e14d8769ededc439f14eea40c/results/erdos-963-dissociated-subsets/PROOF.md) uses random rounding and layered markers. See also [Tian Xia's manuscript](https://doi.org/10.5281/zenodo.25387349).
-- [Bondarenko and Seip](https://arxiv.org/abs/1402.0249v4) give a strong GCD sum estimate with a square-root denominator. The local Lean proof uses the max-denominator kernel.
+- [Bondarenko and Seip](https://arxiv.org/abs/1402.0249v4) give a strong GCD sum estimate with a square-root denominator. The Lean files include both a max-denominator bound and a [square-root-denominator estimate](lean/core/FreqSharp.lean) at a coarser asymptotic scale.
 - [Wakeham and Wood](https://arxiv.org/abs/1107.1073) discuss forbidden ratios. [Brooks](https://doi.org/10.1017/S030500410002168X) and [Andrásfai, Erdős and Sós](https://doi.org/10.1016/0012-365X(74)90133-2) are background for coloring and stability questions. These references do not certify our results.
 
 ## Rights

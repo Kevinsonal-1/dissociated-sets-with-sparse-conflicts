@@ -1413,5 +1413,568 @@
         "Quot.sound"
       ]
     }
+  },
+  "lean/core/FreqArc.lean": {
+    "sha256": "42ac48670877d14dc02dafc5557192918b45d07800f4b5d5257db1e6f2cc046b",
+    "imports": [
+      "FreqMoment",
+      "Uniform",
+      "CondHit"
+    ],
+    "queries": {
+      "GN53.Full.Freq.arc_pair": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  },
+  "lean/core/Clamp.lean": {
+    "sha256": "fa6ad583ddbf022e4056d003247d1d464134a4fc3f8795bc8e5e6838bae75fa6",
+    "imports": [
+      "SieveUniform",
+      "FreqArc",
+      "Arc"
+    ],
+    "queries": {
+      "GN53.Full.Clamp.sandwich": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GN53.Full.Clamp.mult": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  },
+  "lean/core/CondCov.lean": {
+    "sha256": "4be44f61f656315a8bbaf6194186724b9245b3e10e8203eadee3ea9eeb5c4dd4",
+    "imports": [
+      "Cond",
+      "Freq"
+    ],
+    "queries": {
+      "GN53.Full.Cond.moment_of_cov": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  },
+  "lean/core/CondReady.lean": {
+    "sha256": "de9a7a1bbad081fafba5068420a967303034605b08cc1f3b623fb97dacbb5c34",
+    "imports": [
+      "CondHit",
+      "CondCov"
+    ],
+    "queries": {
+      "GN53.Full.Cond.ready": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  },
+  "lean/core/FreqAbel.lean": {
+    "sha256": "94aa9415e36c65423b5a6f9ebd15bf427899c88bd87426f6444e409fd150240d",
+    "imports": [
+      "Mathlib"
+    ],
+    "queries": {
+      "GN53.Full.Freq.abel": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GN53.Full.Freq.sum_log_div": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GN53.Full.Freq.sum_log_sqrt": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GN53.Full.Freq.sum_recip": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  },
+  "lean/core/FreqAll.lean": {
+    "sha256": "84072e25ea961fc57eeaf73d493bf0fa2857399972d0a8cf4914b4d86ea3ac88",
+    "imports": [
+      "FreqArc",
+      "FreqCost"
+    ],
+    "queries": {
+      "GN53.Full.Freq.target_moment": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GN53.Full.Freq.log_cost": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  },
+  "lean/core/FreqBest.lean": {
+    "sha256": "c55cc8366081a750bfd758373f048de6932dae5d9f57266706d73922170174b1",
+    "imports": [
+      "FreqAll"
+    ],
+    "queries": {
+      "GN53.Full.Freq.best_moment": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GN53.Full.Freq.best_le": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  },
+  "lean/core/PeelPlan.lean": {
+    "sha256": "63179eddde2381d8df665febd2edb1b9053dc9313299c6d2978beb2a641c83e1",
+    "imports": [
+      "PeelD",
+      "Criterion",
+      "FreqArc"
+    ],
+    "queries": {
+      "GN53.Full.Peel.plan_fields": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GN53.Full.Peel.target_moment": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GN53.Full.Peel.log_margin": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  },
+  "lean/core/FreqCompare.lean": {
+    "sha256": "91ad972fa2cd7441120985104d167b23d6fd75a30c0b171adf1362798865903d",
+    "imports": [
+      "FreqBest",
+      "PeelPlan"
+    ],
+    "queries": {
+      "GN53.Full.Freq.log_best_budget": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  },
+  "lean/core/FreqTail.lean": {
+    "sha256": "9048bb0501e698d570fde119aa3d9ba4bf3986555ae38f5b3bf8107ff5c2bf9a",
+    "imports": [
+      "FreqAbel"
+    ],
+    "queries": {
+      "GN53.Full.Freq.far_tail": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GN53.Full.Freq.tail_limit": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  },
+  "lean/core/FreqSmall.lean": {
+    "sha256": "f8d245d52fd8e976eec1bc9bd1e03ffa1a37750e72b202c969fabd622b078d24",
+    "imports": [
+      "FreqTail",
+      "PeelTail"
+    ],
+    "queries": {
+      "GN53.Full.Freq.small_limit": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  },
+  "lean/core/FreqRecip.lean": {
+    "sha256": "de0c89b1052932684a01508fbf7248ce5d8d7f63b4e486499fdcc6fc2b8f65e9",
+    "imports": [
+      "FreqAbel"
+    ],
+    "queries": {
+      "GN53.Full.Freq.recip_limit": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  },
+  "lean/core/FreqJoin.lean": {
+    "sha256": "b257b3aa99e5585e38c1f3837b4762556e677f106a65146c25779c6d30c2e191",
+    "imports": [
+      "FreqCompare",
+      "FreqSmall",
+      "FreqRecip"
+    ],
+    "queries": {
+      "GN53.Full.Freq.budget_eq": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GN53.Full.Freq.mid_along": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GN53.Full.Freq.budget_limit": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GN53.Full.Freq.log_best_abel": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  },
+  "lean/core/FreqLimit.lean": {
+    "sha256": "8b7b28b576a95ad0524563f0428c8b343067e657536f8c9fb98a12cb4feb92d7",
+    "imports": [
+      "FreqCompare"
+    ],
+    "queries": {
+      "GN53.Full.Freq.eventual_uniform": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GN53.Full.Freq.log_best": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GN53.Full.Freq.log_best_pow": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  },
+  "lean/core/Slice.lean": {
+    "sha256": "d2a5eebb651644cb37ab15f19c46e69d75aa89af8d5e2d6e1770056b3184361f",
+    "imports": [
+      "Clamp"
+    ],
+    "queries": {
+      "GN53.Full.Clamp.slice": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  },
+  "lean/core/Strip.lean": {
+    "sha256": "705f28856bcc96b96c8677a55a8a677e0827e95e4eb329ae51e8e4a69c7b39ba",
+    "imports": [
+      "Slice"
+    ],
+    "queries": {
+      "GN53.Full.Clamp.one": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  },
+  "lean/core/Plane.lean": {
+    "sha256": "92ccb73b9de9aab0bd7287d8f6507c3129bc4c4db5a841e6f8b5c1f93cf4b521",
+    "imports": [
+      "Strip",
+      "SievePlan"
+    ],
+    "queries": {
+      "GN53.Full.Clamp.concentration": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GN53.Full.Clamp.slice_total": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  },
+  "lean/core/SieveNumeric.lean": {
+    "sha256": "2aa092445194718c7b4ca7a12d12f5bd1024f6020611c3c6ea8ffdece20c44ad",
+    "imports": [
+      "Ledger"
+    ],
+    "queries": {
+      "GN53.Full.Sieve.prob_budget": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GN53.Full.Sieve.err_choice": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GN53.Full.Sieve.density_bounds": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GN53.Full.Sieve.err_bound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GN53.Full.Sieve.numeric_of_tail": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  },
+  "lean/core/SieveTail.lean": {
+    "sha256": "29e29d1b15a6f94e01d5b0e050d6e3e53b9dce4a4d021131b69442e890e46599",
+    "imports": [
+      "SieveNumeric"
+    ],
+    "queries": {
+      "GN53.Full.Sieve.tail_calc": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GN53.Full.Sieve.tail": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  },
+  "lean/core/SieveCut.lean": {
+    "sha256": "b219d95a5d7ff1c3370cc9857d179d0b0e6d4a7d4c1ef91546e281ea466bf5c0",
+    "imports": [
+      "SieveTail"
+    ],
+    "queries": {
+      "GN53.Full.Sieve.split_size": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GN53.Full.Sieve.exp_room": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  },
+  "lean/core/Quant.lean": {
+    "sha256": "120d14f624fe137c2353056c0f99806bc314be89493ca30fae2c0ec6ee0de35b",
+    "imports": [
+      "Plane",
+      "SieveCut",
+      "Combine"
+    ],
+    "queries": {
+      "GN53.Full.Clamp.reserves": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GN53.Full.Clamp.regular_bound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  },
+  "lean/core/SieveLow.lean": {
+    "sha256": "013a66af77cba5189931c5163fcaea4a50015aa8c6a6d04b1cbefb393208fc47",
+    "imports": [
+      "SieveCut"
+    ],
+    "queries": {
+      "GN53.Full.Sieve.weighted_sum": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  },
+  "lean/core/SieveBudget.lean": {
+    "sha256": "72d5e1c277f5fca158eb307182a6c7d85d8d7f9aa31eeca908f28a8a1c01f4a9",
+    "imports": [
+      "SieveLow"
+    ],
+    "queries": {
+      "GN53.Full.Sieve.ratio": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GN53.Full.Sieve.cost": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  },
+  "lean/core/SieveScalar.lean": {
+    "sha256": "eb6d0912002d4071979776410dc8bc4f2c5d95ad9061d33190b6af219dc9902e",
+    "imports": [
+      "SieveBudget",
+      "Combine"
+    ],
+    "queries": {
+      "GN53.Full.Sieve.scalar": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GN53.Full.Sieve.reduction": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  },
+  "lean/core/SieveFinal.lean": {
+    "sha256": "13295e39137f55f49ef14856f83bb7a15a26f39029e1bdf7b34ab42fe59def54",
+    "imports": [
+      "SieveScalar",
+      "Quant"
+    ],
+    "queries": {
+      "GN53.Full.Sieve.concentration": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GN53.Full.Sieve.scalar_closed": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GN53.Full.Sieve.supply_closed": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GN53.Full.Sieve.reduction_closed": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  },
+  "lean/core/FreqSharp.lean": {
+    "sha256": "1bc113ab2920d9bd5ddd5d6809bc36fc935a41dd8e799407b1a3a84226473071",
+    "imports": [
+      "FreqLimit",
+      "FreqJoin"
+    ],
+    "queries": {
+      "GN53.Full.Freq.best_sharp": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GN53.Full.Freq.gcd_sum_subexp": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GN53.Full.Freq.best_target": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GN53.Full.Freq.frequency_branch": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  },
+  "lean/core/FreqLevel.lean": {
+    "sha256": "abb5baface2cb73efa47269ded50b80b588b40cd0ac5672cfb384f9a5b9b15b5",
+    "imports": [
+      "FreqSharp"
+    ],
+    "queries": {
+      "GN53.Full.Freq.level_bound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GN53.Full.Freq.level_small": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GN53.Full.Freq.level_decay": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  },
+  "lean/core/FullChain.lean": {
+    "sha256": "522bd4e91571bba1ff890f13b3b7f0502599f839482a76f61fa8c5f385650ddc",
+    "imports": [
+      "SieveFinal"
+    ],
+    "queries": {
+      "GN53.Full.realWindow": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GN53.Full.scalar": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GN53.Full.fullSupply": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GN53.Full.fullExpansion": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GN53.Full.fullReduction": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
   }
 }

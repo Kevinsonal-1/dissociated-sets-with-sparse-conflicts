@@ -22,17 +22,27 @@ $$
 \sum_{u,v\in S}\frac{\gcd(u,v)}{\max(u,v)}\le |S|D(M).
 $$
 
-The same file proves $D(M)\ge1$ and $\log D(b^t)=o(\sqrt t)$ as $t\to\infty$ for fixed integer $b>1$. The proof uses [prime layers](../lean/core/FreqIter.lean) and [an eventual estimate](../lean/core/PeelFinal.lean). The square-root denominator in [Freq.Sharp](../lean/core/Freq.lean) defines a stronger input. The implication in `Sharp.bound` goes from that input to the max-denominator estimate.
+The same file proves $D(M)\ge1$ and $\log D(b^t)=o(\sqrt t)$ as $t\to\infty$ for fixed integer $b>1$. The proof uses [prime layers](../lean/core/FreqIter.lean) and [an eventual estimate](../lean/core/PeelFinal.lean). The [square-root kernel estimate](../lean/core/FreqSharp.lean) is proved separately. For every $\eta>0$, all sufficiently large $M$ and all such $S$, `GN53.Full.Freq.gcd_sum_subexp` gives
+
+$$
+\sum_{u,v\in S}\frac{\gcd(u,v)}{\sqrt{uv}}\le |S|\exp(\eta\sqrt{\log M}).
+$$
+
+[Sharp.bound](../lean/core/Freq.lean) compares the two kernels.
 
 ## Short arcs
 
 [GN53.Full.Torus.arcs](../lean/core/Arc.lean) proves [ArcEstimate](../lean/core/Criterion.lean) for $B\ge1$. The [Pair](../lean/core/FreqMoment.lean) condition bounds the integral of two centered shifted indicators of an arc of length $\delta$ by $\delta\gcd(|n|,|m|)/\max(|n|,|m|)$ for nonzero signed frequencies $n,m$.
 
-## Conditional reduction
+## From the scalar sieve to extension
 
-[GN53.Full.Ledger.main](../lean/core/Combine.lean) assumes **ScalarSieve B**. This assumption requires compatible parameters for the initial rounding step, including concentration on each fixed subset, bounds on the sizes and a joint probability budget. It is explicit in the Lean statement.
+1. [SieveFinal](../lean/core/SieveFinal.lean) proves concentration for each fixed subset and uses [the numerical sieve](../lean/core/SieveScalar.lean) to prove `scalar_closed`. This discharges the hypothesis of [Ledger.main](../lean/core/Combine.lean).
+2. For every integer $B\ge1$, [fullSupply](../lean/core/FullChain.lean) gives [Supply](../lean/core/Finish.lean). For each fixed $F$ it provides uniform constants for all eligible subpools $R$ and offset sets $P$ of size at most $(2B+1)^F$. The size and room conditions on $R$ remain part of the statement.
+3. [fullExpansion](../lean/core/FullChain.lean) extends a separated independent set of bounded size by $t$ points, subject to size and room conditions after removing the closed neighborhoods of the prescribed points.
 
-For fixed $B\ge1$ and natural $C$, the conclusion [Reduction B C](../lean/core/Reduction.lean) supplies constants $K,d_0$. For $d\ge d_0$, take an instance of $m$ real points in $[X,2X]$ with $X\ge2$ and spacing at least one. Assume
+## Reduction
+
+For fixed integer $B\ge1$ and real $C$, [GN53.Full.realWindow](../lean/core/FullChain.lean) supplies constants $K\ge1,d_0$. The natural-parameter version is [fullReduction](../lean/core/FullChain.lean). For $d\ge d_0$, take an instance of $m$ real points in $[X,2X]$ with $X\ge2$ and spacing at least one. Assume
 
 $$
 m\ge K(B+1)^d, \qquad d^2(d-1)\Delta\le d^2m+C\Delta.

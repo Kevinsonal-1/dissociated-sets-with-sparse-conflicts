@@ -15,4 +15,4 @@ The only possible two-point obstruction in this interval is $2·5=10$. Thus **si
 
 Run `python tools/check.py` to see one witness per triple. Several triples have more than one obstruction, so the printed coefficients can differ from the table.
 
-This finite example rules out an unrestricted instance-by-instance equivalence. It does not address the large-dimension, large-pool hypotheses of the [conditional reduction](results.md#conditional-reduction).
+This finite example rules out an unrestricted instance-by-instance equivalence. It does not address the large-dimension, large-pool hypotheses of the [reduction](results.md#reduction).
