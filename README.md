@@ -13,15 +13,35 @@ $$
 
 A graph imposes an additional restriction. Its edges join pairs that cannot both be selected.
 
-## Start with six numbers
+## Exact thresholds for bases 2, 3 and 4
 
-Take $5,6,7,8,9,10$ and forbid $(5,8),(6,9),(7,10)$. With $B=2$ and $k=1$, six independent triples survive all two-point tests. Every one of those six is an arithmetic progression. [See all eight independent triples](docs/six-points.md).
+**How many candidates force a solution in every instance?** Take a finite set of real points in $[X,2X]$, with $X\ge2$ and mutual distances at least one. Use scale $k=1$ and a conflict graph of maximum degree at most $\Delta$. The alphabet has size $b$, so $B=b-1$.
+
+[`GN53.Full.exact234`](lean/core/Exact234.lean) gives common constants $K\ge1,d_0$. **Assume $d\ge d_0$ and $Kb^d\le T$** using the appropriate row below. Then every instance of size at least $m$ has a valid selection of $d$ points if and only if $m\ge T$.
+
+| Base | Degree bound | Exact threshold $T$ | Lean proof |
+| --- | --- | --- | --- |
+| 2 | any | $(d-1)(\Delta+1)+1$ | [binary_exact](lean/core/BinarySharp.lean) |
+| 3 | any | $(d-1)(\Delta+1)+1$ | [ternary_exact](lean/core/Sharp.lean) |
+| 4 | even | $(d-1)(\Delta+2)+1$ | [four_even_exact](lean/core/Four.lean) |
+| 4 | odd | $(d-1)(\Delta+1)+2$ | [four_odd_exact](lean/core/OddBound.lean) |
+
+At $T-1$ at least one instance fails. Some smaller instances may still have solutions. The theorem leaves the case $T<Kb^d$ open. The constants are existential.
+
+- **Read the proof** · [Why parity enters](docs/results.md#exact-thresholds) · [Definitions](lean/core/Reduction.lean) · [Threshold predicate](lean/core/Sharp.lean)
+- **Check the proof** · [Merged Lean source](verification/audits/All.lean) · [163 axiom reports](verification/audits/Exact234.txt) · [Replay instructions](verification/README.md)
+- **Find a declaration** · [Theorem index](data/results.json) · [Search guide for tools and AI](llms.txt) · [Open questions](docs/questions.md)
+
+## A small example
+
+With $B=2$, forbid $(5,8),(6,9),(7,10)$ on the six integers from 5 to 10. Six independent triples pass every two-point test. All six are arithmetic progressions, so none pass the three-point test. [See all eight independent triples](docs/six-points.md).
 
 ```sh
 python tools/check.py
+python tools/audit.py
 ```
 
-This standard-library check prints an obstruction for each triple and verifies the source inventory. The final counts are **8 independent, 6 pairwise admissible, 0 fully admissible**.
+These offline checks use the Python standard library. To recompile the exact theorem with Lean, follow the [verification guide](verification/README.md#replay-in-lean).
 
 ## Which results can I use?
 
@@ -41,7 +61,7 @@ The proof supplies its own scalar sieve. Goldbach and the original GN53 problem 
 
 ## Reuse and verification
 
-- [Verification guide](verification/README.md) gives the pinned environment and replay commands for two separate module trees. Start with `python tools/replay.py core --target FullChain --plan`.
+- [Verification guide](verification/README.md) gives the pinned environment and replay commands for two separate module trees. Start with `python tools/replay.py core --target Exact234 --plan`.
 - [Theorem records](data/results.json) pair a mathematical scope with a source path and declaration. [Module records](verification/modules.json) give SHA-256 digests, dependencies and recorded axiom queries.
-- [Research questions](docs/questions.md) separate open mathematical problems from missing formal proofs.
+- [Research questions](docs/questions.md) identify questions beyond this snapshot.
 - [Source notes](SOURCES.md) document the parent archive, related work, AI assistance and rights. Cite a specific commit and declaration using [CITATION.cff](CITATION.cff).

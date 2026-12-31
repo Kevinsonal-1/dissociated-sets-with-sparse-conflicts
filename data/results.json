@@ -1,5 +1,98 @@
 [
   {
+    "id": "exact234",
+    "entry": "lean/core/Exact234.lean",
+    "declaration": "GN53.Full.exact234",
+    "status": "lean",
+    "scope": "Common K>=1 and d0. For b in {2,3,4}, d>=d0 and K*b^d<=T, every instance of size at least m admits a selection iff m>=T. See cases below.",
+    "model": "Finite real points in [X,2X], X>=2, spacing >=1, maximum graph degree <=Delta, coefficient bound b-1, separation >=1.",
+    "requires": [
+      "d>=d0",
+      "K*b^d<=T",
+      "K>=1 and d0 are existential"
+    ],
+    "predicate": "GN53.Full.Threshold",
+    "definition": "lean/core/Sharp.lean",
+    "audit": "verification/audits/Exact234.txt",
+    "cases": [
+      "binary",
+      "ternary",
+      "four-even",
+      "four-odd"
+    ]
+  },
+  {
+    "id": "binary",
+    "entry": "lean/core/BinarySharp.lean",
+    "declaration": "GN53.Full.binary_exact",
+    "status": "lean",
+    "scope": "b=2, any Delta. T=(d-1)(Delta+1)+1. Under the size assumptions, Threshold holds iff m>=T.",
+    "model": "Finite real points in [X,2X], X>=2, spacing >=1, maximum graph degree <=Delta, coefficient bound b-1, separation >=1.",
+    "requires": [
+      "d>=d0",
+      "K*b^d<=T",
+      "K>=1 and d0 are existential"
+    ],
+    "predicate": "GN53.Full.Threshold",
+    "definition": "lean/core/Sharp.lean",
+    "audit": "verification/audits/Exact234.txt"
+  },
+  {
+    "id": "ternary",
+    "entry": "lean/core/Sharp.lean",
+    "declaration": "GN53.Full.ternary_exact",
+    "status": "lean",
+    "scope": "b=3, any Delta. T=(d-1)(Delta+1)+1. Under the size assumptions, Threshold holds iff m>=T.",
+    "model": "Finite real points in [X,2X], X>=2, spacing >=1, maximum graph degree <=Delta, coefficient bound b-1, separation >=1.",
+    "requires": [
+      "d>=d0",
+      "K*b^d<=T",
+      "K>=1 and d0 are existential"
+    ],
+    "predicate": "GN53.Full.Threshold",
+    "definition": "lean/core/Sharp.lean",
+    "audit": "verification/audits/Exact234.txt"
+  },
+  {
+    "id": "four-even",
+    "entry": "lean/core/Four.lean",
+    "declaration": "GN53.Full.four_even_exact",
+    "status": "lean",
+    "scope": "b=4, even Delta. T=(d-1)(Delta+2)+1. Under the size assumptions, Threshold holds iff m>=T.",
+    "model": "Finite real points in [X,2X], X>=2, spacing >=1, maximum graph degree <=Delta, coefficient bound b-1, separation >=1.",
+    "requires": [
+      "d>=d0",
+      "K*b^d<=T",
+      "K>=1 and d0 are existential"
+    ],
+    "predicate": "GN53.Full.Threshold",
+    "definition": "lean/core/Sharp.lean",
+    "audit": "verification/audits/Exact234.txt"
+  },
+  {
+    "id": "four-odd",
+    "entry": "lean/core/OddBound.lean",
+    "declaration": "GN53.Full.four_odd_exact",
+    "status": "lean",
+    "scope": "b=4, odd Delta. T=(d-1)(Delta+1)+2. Under the size assumptions, Threshold holds iff m>=T.",
+    "model": "Finite real points in [X,2X], X>=2, spacing >=1, maximum graph degree <=Delta, coefficient bound b-1, separation >=1.",
+    "requires": [
+      "d>=d0",
+      "K*b^d<=T",
+      "K>=1 and d0 are existential"
+    ],
+    "predicate": "GN53.Full.Threshold",
+    "definition": "lean/core/Sharp.lean",
+    "audit": "verification/audits/Exact234.txt"
+  },
+  {
+    "id": "ternary-units",
+    "entry": "lean/core/Units.lean",
+    "declaration": "GN53.Full.ternary_units",
+    "status": "lean",
+    "scope": "For scale k>0, spacing >=k, X>=2k, large d, m>=K*3^d and m>(d-1)(Delta+1), one selection separates ternary words at scale k for all real r>=4dX+k."
+  },
+  {
     "id": "cubic",
     "entry": "lean/baseline/AverageDegree.lean",
     "declaration": "GN53.General.Sparse.Avg.average_degree",

@@ -4,6 +4,19 @@
 
 In the selection problem $b\ge2$ is the alphabet size, $B=b-1$ the coefficient bound, $d$ the dimension, and $\Delta$ an upper bound on the maximum graph degree. Some Lean declarations use the letter `B` for the exponential base instead. Check their types when importing.
 
+## Exact thresholds
+
+[exact234](../lean/core/Exact234.lean) is the joint theorem. In [Threshold](../lean/core/Sharp.lean) the parameter $m$ is a lower bound on the pool size. The predicate quantifies over **all** admissible pools of size at least $m$ and all allowed graphs. Use the [threshold table and its size assumptions](../README.md#exact-thresholds-for-bases-2-3-and-4).
+
+### Reading the proof
+
+1. [FullChain](../lean/core/FullChain.lean) allows the upper bounds to use pair tests for existence. In base 2, unit spacing already controls pairs. In base 3, the extra possible violation for $x<y$ is $2x-y<1$. Inside the band this can only involve the smallest and largest points. See [ThreePair](../lean/core/ThreePair.lean) and [Ternary](../lean/core/Ternary.lean).
+2. In base 4 a further obstruction is $|3x-2y|<1$. For sufficiently large pools these ratio conflicts form a matching. [FourGraph](../lean/core/FourGraph.lean) augments the graph, and [OddPick](../lean/core/OddPick.lean) uses the parity of a fully matched pool to sharpen the odd-degree case. If a vertex has no mate, selecting it first saves a place.
+3. To witness failure below the threshold, [Sharp](../lean/core/Sharp.lean) uses disjoint cliques. The base-4 lower bounds also use [ratio pairs](../lean/core/RatioBlock.lean) and, for an odd degree bound, [an extra endpoint](../lean/core/OddBound.lean). These constructions certify worst cases.
+4. [Exact234](../lean/core/Exact234.lean) picks constants working simultaneously for the four cases. They are existential. Evaluating the table alone cannot certify the size assumptions for numerical input.
+
+For base 3 with scale $k>0$, [ternary_units](../lean/core/Units.lean) assumes $X\ge2k$, spacing at least $k$, sufficiently large $d$, $|Q|\ge K3^d$ and $|Q|>(d-1)(\Delta+1)$. One selection separates distinct ternary words by at least $k$ modulo every real $r\ge4dX+k$.
+
 ## Common-residue baseline
 
 Let $k\ge1$, $X\ge2k$. Let $Q$ consist of $m$ natural numbers in $[X,2X]$ in a common residue class modulo $k$. Symmetrize the forbidden relation on distinct points. Suppose

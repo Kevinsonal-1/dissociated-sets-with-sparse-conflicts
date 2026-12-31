@@ -1994,5 +1994,231 @@
         "Quot.sound"
       ]
     }
+  },
+  "lean/core/FreePick.lean": {
+    "sha256": "dc2f8a4d60cfc5bd7404c855cf59c17d803c52dfab9378af78d2b64d47d910cb",
+    "imports": [
+      "Linear"
+    ],
+    "queries": {
+      "GN53.Full.avoid_edge": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  },
+  "lean/core/ThreePair.lean": {
+    "sha256": "8c6ef9b3ab8a187d2e8ef754c9a5358895aef1159e5d0779a8239401e9d12a01",
+    "imports": [
+      "Linear"
+    ],
+    "queries": {
+      "GN53.Full.ternary_pairs": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  },
+  "lean/core/Ternary.lean": {
+    "sha256": "fc042468f7f550d716f22ed3ed0ad5fb24bbec95e975cf8d4b32719e0ab62c88",
+    "imports": [
+      "FreePick",
+      "ThreePair"
+    ],
+    "queries": {
+      "GN53.Full.ternary": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  },
+  "lean/core/Sharp.lean": {
+    "sha256": "73847e3bc0b2802797668c81f35fa0e6f61a1756bdd6b091a76b93ae719dd9d4",
+    "imports": [
+      "Ternary"
+    ],
+    "queries": {
+      "GN53.Full.blocks": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GN53.Full.ternary_exact": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  },
+  "lean/core/Words.lean": {
+    "sha256": "36a0645e90bc3a78593c987a6c14c6f410427bd93ca6b932e746da3b262d6844",
+    "imports": [
+      "Sharp"
+    ],
+    "queries": {
+      "GN53.Full.words_of_ring": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GN53.Full.ternary_words": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  },
+  "lean/core/BinarySharp.lean": {
+    "sha256": "87159c81039ecf79c5048142e618b365ca8e30aca49f0be78222ed32bdda8730",
+    "imports": [
+      "Words"
+    ],
+    "queries": {
+      "GN53.Full.binary_exact": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GN53.Full.all_base_bounds": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  },
+  "lean/core/Units.lean": {
+    "sha256": "2b9fb68046532e16e2a2cfa8bb748e495a0d9ec84dc389bbc7894286c64b9ce6",
+    "imports": [
+      "BinarySharp"
+    ],
+    "queries": {
+      "GN53.Full.ternary_units": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  },
+  "lean/core/RatioBlock.lean": {
+    "sha256": "c99cb9aa1589f756594f4b4d1a8a4b5d61807a02c93643e0a6220fc42d35049f",
+    "imports": [
+      "Units"
+    ],
+    "queries": {
+      "GN53.Full.Ratio.bad_mate": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  },
+  "lean/core/RatioBound.lean": {
+    "sha256": "73a49a29ad3cd17e795f649ef073b993226d6265e0265024409751a9222bbb0d",
+    "imports": [
+      "RatioBlock"
+    ],
+    "queries": {
+      "GN53.Full.Ratio.ratio_lower": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  },
+  "lean/core/FourPair.lean": {
+    "sha256": "5ab97e0073a2ff79836319eb22bf9b207f4ae9ce68fcc71f025ef8c86deae2cd",
+    "imports": [
+      "RatioBound"
+    ],
+    "queries": {
+      "GN53.Full.four_pairs": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  },
+  "lean/core/FourGraph.lean": {
+    "sha256": "db05d035ea04682cdb36bb987fd696e1576b2c316df3a533c577db85c8e87cd7",
+    "imports": [
+      "FourPair"
+    ],
+    "queries": {
+      "GN53.Full.augmented_ok": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  },
+  "lean/core/Four.lean": {
+    "sha256": "392d507f9e60339c75e8227dea19de77f9848b3069e76d90069c447a2422235e",
+    "imports": [
+      "FourGraph"
+    ],
+    "queries": {
+      "GN53.Full.four_upper": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GN53.Full.four_even_exact": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  },
+  "lean/core/OddPick.lean": {
+    "sha256": "01c4ba701f6cfb7915723898bcb37b189e3bb1ae7ffd8c80c192afd3ca636348",
+    "imports": [
+      "Four"
+    ],
+    "queries": {
+      "GN53.Full.odd_pick": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GN53.Full.four_odd_upper": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  },
+  "lean/core/OddBound.lean": {
+    "sha256": "0f63749aee3e1b65b9187388668aec12f5478f217d553999f461d754fc3a0631",
+    "imports": [
+      "OddPick"
+    ],
+    "queries": {
+      "GN53.Full.Ratio.odd_blocks": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GN53.Full.four_odd_exact": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  },
+  "lean/core/Exact234.lean": {
+    "sha256": "eeb9ce04aacd0470c1b00f02b3466945e2156cd798797fb8d4bb649159285170",
+    "imports": [
+      "OddBound"
+    ],
+    "queries": {
+      "GN53.Full.exact234": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
   }
 }

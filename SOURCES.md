@@ -6,7 +6,7 @@ Kevinsonal-1 maintains this snapshot. OpenAI Codex assisted with mathematical ex
 
 - The problem originated in [Goldbach Proofs discussion 17079](https://github.com/CGandGameEngineLearner/goldbach-proofs/discussions/17079). This repository isolates the combinatorial questions.
 - The 17 baseline files come from [the public GN53 archive at e7afb46](https://github.com/Kevinsonal-1/goldbach-gn54-gn55-partial-results/tree/e7afb46548467c54c4d76ceb9de621893c97b468/research/2027-01-01-forward). The [original module inventory](https://github.com/Kevinsonal-1/goldbach-gn54-gn55-partial-results/blob/e7afb46548467c54c4d76ceb9de621893c97b468/research/2027-01-01-forward/modules.json) maps basenames and hashes to their original paths. See its [attribution notes](https://github.com/Kevinsonal-1/goldbach-gn54-gn55-partial-results/blob/e7afb46548467c54c4d76ceb9de621893c97b468/research/2027-01-01-forward/SOURCES.md).
-- The core files are a frozen selection from the project's later Lean work. They retain the original namespaces. The local [manifest](verification/modules.json) identifies each file and records prior checks. Development outside this snapshot may continue.
+- The core files are a frozen selection from the project's later Lean work. They retain the original namespaces. The local [manifest](verification/modules.json) identifies each file and records prior checks. Line endings are normalized to LF. The merged audit file is generated from the same core modules with imports replaced by section boundaries. Development outside this snapshot may continue.
 - The [six-point example](docs/six-points.md) comes from the project's ternary reduction review. The independent enumeration here uses exact integers.
 
 ## Related work
@@ -17,4 +17,4 @@ Kevinsonal-1 maintains this snapshot. OpenAI Codex assisted with mathematical ex
 
 ## Rights
 
-This private draft does not assign a new blanket license. Existing terms and credit for upstream material remain in force. The [upstream license text](licenses/UPSTREAM-APACHE-2.0.txt) accompanies the baseline for reference. [Mathlib](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/LICENSE) is an external dependency. Confirm the applicable permissions before redistribution.
+This research snapshot does not assign a new blanket license. Existing terms and credit for upstream material remain in force. The [upstream license text](licenses/UPSTREAM-APACHE-2.0.txt) accompanies the baseline for reference. [Mathlib](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/LICENSE) is an external dependency. Confirm the applicable permissions before redistribution.

@@ -1,0 +1,23 @@
+# Dissociated sets with sparse conflicts
+
+> Lean 4.36.0 research snapshot. Selection of graph-independent real points with bounded-coefficient separation. No claim of a proof of Goldbach or GN53. No external peer review or global priority claim.
+
+## Theorem lookup
+
+- [Result records](data/results.json): look up id, declaration, entry, scope and required conditions. Begin with exact234 and follow its cases.
+- [Module records](verification/modules.json): keys are relative paths. Each value has sha256, imports and queries keyed by fully qualified Lean declaration. Resolve local imports within the same family.
+- [Theorem guide](docs/results.md): mathematical statements and proof routes.
+- [中文导读](README.zh-CN.md): Chinese scope, formulas and limitations.
+
+## Primary sources
+
+- [Exact234](lean/core/Exact234.lean): GN53.Full.exact234, critical. Only bases b=2,3,4. For sufficiently large d and K*b^d <= T with existential K, the universal guarantee holds iff m>=T.
+- [Sharp](lean/core/Sharp.lean): Threshold quantifies over all instances of size at least m. Failure below T is existential.
+- [Reduction](lean/core/Reduction.lean): Instance, Goal, Binary, Expansion and Reduction. Coefficient bound B=b-1. A binary witness and a full witness can differ.
+- [FullChain](lean/core/FullChain.lean): realWindow, fullSupply, fullExpansion, fullReduction.
+- [Linear](lean/core/Linear.lean): linear and linear_ring.
+
+## Verification and citation
+
+- [Verification](verification/README.md): use python tools/audit.py for offline comparison and lake env python tools/audit.py --lean for a fresh combined rebuild.
+- [Attribution](SOURCES.md): cite the commit, source path, Lean declaration and hypotheses. Distinguish the finite example from the asymptotic theorem.
