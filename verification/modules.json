@@ -1976,5 +1976,23 @@
         "Quot.sound"
       ]
     }
+  },
+  "lean/core/Linear.lean": {
+    "sha256": "7eee3c23da0fe8fc0eadd1edb2d7ea849f8392a93c41a93815e16c9b9945dab1",
+    "imports": [
+      "FullChain"
+    ],
+    "queries": {
+      "GN53.Full.linear": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GN53.Full.linear_ring": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
   }
 }

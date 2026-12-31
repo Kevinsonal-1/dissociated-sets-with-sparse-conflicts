@@ -24,6 +24,7 @@ python tools/check.py
 
 | 结果 | 核验范围 |
 | --- | --- |
+| [线性冲突条件与统一模数](lean/core/Linear.lean) | 对充分大的 $d$，在下述指数规模条件及 $m\ge(d-1+1/d^2)\Delta$ 下，直接保证存在一组选点，同时适用于所有实模数 $r\ge2BdX+1$。 |
 | [同余整数池的选点定理](lean/baseline/AverageDegree.lean) | 已有 Lean 证明。需要指数规模条件和 $32B\Delta d^3$ 的冲突项，另有[统一模数的环距结论](lean/baseline/BridgeWords.lean)。 |
 | [GCD 和估计](lean/core/PeelD.lean) | 已有 Lean 证明。分母为 $\max(a,b)$。对固定整数 $b>1$，证明了 $\log D(b^t)=o(\sqrt t)$。 |
 | [短弧协方差](lean/core/Arc.lean) | 已有 Lean 证明，适用于本项目定义的目标圆弧。 |
@@ -31,8 +32,8 @@ python tools/check.py
 | [初筛与候选池供给](lean/core/SieveFinal.lean) | 对所有整数 $B\ge1$，已证明 ScalarSieve 和 Supply。[FullChain](lean/core/FullChain.lean) 进一步推出 Expansion。 |
 | [高阶算术障碍向二元图归约](lean/core/FullChain.lean) | 在规定范围内，存在通过全部二元检查的独立集，当且仅当存在满足全部高阶条件的同规模独立集。两个集合可以不同。 |
 
-**适用范围**　固定 $B\ge1$ 和实数 $C$，取充分大的 $d$。候选池为 $[X,2X]$ 内间距至少为 1 的 $m$ 个实数，要求 $X\ge2$。若最大度上界为 $\Delta$，还要求 $m\ge K(B+1)^d$ 且 $d^2(d-1)\Delta\le d^2m+C\Delta$。常数 $K$ 与维数门槛可以依赖 $B,C$。详见[完整条件](docs/results.md#reduction)。
+**归约定理适用范围**　固定 $B\ge1$ 和实数 $C$，取充分大的 $d$。候选池为 $[X,2X]$ 内间距至少为 1 的 $m$ 个实数，要求 $X\ge2$。若最大度上界为 $\Delta$，还要求 $m\ge K(B+1)^d$ 且 $d^2(d-1)\Delta\le d^2m+C\Delta$。常数 $K$ 与维数门槛可以依赖 $B,C$。详见[完整条件](docs/results.md#reduction)。
 
-本版收录 114 份 Lean 源码和 203 项公理查询记录。其中归约定理的联合审计覆盖 81 个模块、140 项查询。查询次数不代表新定理数量。两个源码目录包含同名模块，复现脚本会隔离构建。详见[复现说明](verification/README.md)。
+本版收录 115 份 Lean 源码和 205 项公理查询记录。其中归约定理的联合审计覆盖 81 个模块、140 项查询。查询次数不代表新定理数量。两个源码目录包含同名模块，复现脚本会隔离构建。详见[复现说明](verification/README.md)。
 
 这是独立的组合数学研究快照。原始 GN53 命题要求真双素数，本仓库没有证明该命题。项目使用 OpenAI Codex 辅助研究与整理，尚未通过外部同行评议。引用时请注明具体提交、定理名及其假设。

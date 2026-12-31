@@ -27,6 +27,7 @@ This standard-library check prints an obstruction for each triple and verifies t
 
 | Question | Proof status in this snapshot | Source |
 | --- | --- | --- |
+| When is existence guaranteed directly? | For large $d$ under the exponential size condition and $m\ge(d-1+1/d^2)\Delta$, one selection works for every $r\ge2BdX+1$ | [Linear](lean/core/Linear.lean) · [Scope](docs/results.md#linear-threshold) |
 | How large a common-residue pool suffices? | Lean proof with a cubic degree-cost term $32 B\Delta d^3$ and an exponential size condition | [AverageDegree](lean/baseline/AverageDegree.lean) · [BridgeWords](lean/baseline/BridgeWords.lean) |
 | How large is the GCD kernel sum with denominator $\max(a,b)$? | Lean proof of $\log D(b^t)=o(\sqrt{t})$ for each fixed integer $b>1$ | [PeelD](lean/core/PeelD.lean) |
 | Can short-arc covariances be controlled? | Lean proof for the target arcs and nonzero integer frequencies | [Arc](lean/core/Arc.lean) |

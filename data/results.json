@@ -63,6 +63,20 @@
     "scope": "Fixed integer B>=1 and real C. For sufficiently large d, Instance Q N Delta, m=|Q|>=K(B+1)^d and d^2(d-1)Delta<=d^2 m+C Delta imply Goal iff Binary."
   },
   {
+    "id": "linear",
+    "entry": "lean/core/Linear.lean",
+    "declaration": "GN53.Full.linear",
+    "status": "lean",
+    "scope": "For fixed B>=1, large d, Instance, m>=K(B+1)^d and d^2(d-1)Delta+Delta<=d^2 m imply Goal."
+  },
+  {
+    "id": "uniform-moduli",
+    "entry": "lean/core/Linear.lean",
+    "declaration": "GN53.Full.linear_ring",
+    "status": "lean",
+    "scope": "Under the linear theorem hypotheses one selection works for every band [X,2X] containing Q with X>=0 and all real moduli r>=2BdX+1."
+  },
+  {
     "id": "ternary-six",
     "entry": "data/six-points.json",
     "status": "finite-check",

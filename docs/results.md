@@ -51,3 +51,19 @@ $$
 Then a graph-independent set of $d$ points satisfying separation for **all** allowed nonzero coefficient vectors exists if and only if a graph-independent set of size $d$ passing **all pair tests** exists. The two sets can differ.
 
 Follow the [supply proof](../lean/core/Combine.lean), [prescribed-set extension](../lean/core/Finish.lean) and [combinatorial reduction](../lean/core/Reduction.lean) in that order. The [six-point witness](six-points.md) shows why unrestricted pair tests are insufficient.
+
+## Linear threshold
+
+[GN53.Full.linear](../lean/core/Linear.lean) gives existence directly. Fix $B\ge1$. For sufficiently large $d$ take a normalized instance as above, with $m\ge K(B+1)^d$ and the [Room](../lean/core/Margin.lean) condition
+
+$$
+d^2(d-1)\Delta+\Delta\le d^2m.
+$$
+
+Equivalently, for $d>0$ the degree condition reads $m\ge(d-1+1/d^2)\Delta$. It needs no input witness for the pair tests. The constants can depend on $B$.
+
+[GN53.Full.linear_ring](../lean/core/Linear.lean) gives a single independent selection $S$ of size $d$. For every band $Q\subseteq [X,2X]$ with $X\ge0$, all real $r\ge2BdX+1$, all integers $z$, and every allowed coefficient vector nonzero on $S$,
+
+$$
+\left|\sum_{x\in S}c_x x+zr\right|\ge1.
+$$
