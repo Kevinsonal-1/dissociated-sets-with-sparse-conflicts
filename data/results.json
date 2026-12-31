@@ -1,0 +1,37 @@
+[
+  {
+    "id": "cubic",
+    "entry": "lean/baseline/AverageDegree.lean",
+    "declaration": "GN53.General.Sparse.Avg.average_degree",
+    "status": "lean",
+    "scope": "Congruent natural numbers. B=b-1>=1, k>=1, X>=2k, m>26624 B^2 b^d, m>=32 B Delta d^3. See GN53.General.Sparse.Words.full_circle for the circular separation step."
+  },
+  {
+    "id": "gcd",
+    "entry": "lean/core/PeelD.lean",
+    "declaration": "GN53.Full.Peel.log_D",
+    "status": "lean",
+    "scope": "For fixed integer b>1, log D(b^t)=o(sqrt(t)). The kernel in Freq.Bound is gcd(a,b)/max(a,b). See also GN53.Full.Peel.bound_D."
+  },
+  {
+    "id": "arcs",
+    "entry": "lean/core/Arc.lean",
+    "declaration": "GN53.Full.Torus.arcs",
+    "status": "lean",
+    "scope": "ArcEstimate B for B>=1, for the target intervals of Criterion.lean."
+  },
+  {
+    "id": "reduction",
+    "entry": "lean/core/Combine.lean",
+    "declaration": "GN53.Full.Ledger.main",
+    "status": "conditional",
+    "requires": ["GN53.Full.Ledger.ScalarSieve B"],
+    "scope": "B>=1, C natural. Existence equivalence in the large-pool window defined by GN53.Full.Reduction. Does not transform every independent set into a valid set."
+  },
+  {
+    "id": "ternary-six",
+    "entry": "data/six-points.json",
+    "status": "finite-check",
+    "scope": "An instance with independent triples passing all pair tests and no legal triple. Dimension three only."
+  }
+]

@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Please cite the exact commit and the theorem declaration you used. This repository is a research snapshot."
+type: software
+title: "Dissociated sets with sparse conflicts"
+authors:
+  - name: "Kevinsonal-1"
+    website: "https://github.com/Kevinsonal-1"
+repository-code: "https://github.com/Kevinsonal-1/dissociated-sets-with-sparse-conflicts"
+keywords:
+  - additive combinatorics
+  - dissociated sets
+  - extremal graph theory
+  - GCD sums
+  - Lean 4

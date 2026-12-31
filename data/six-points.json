@@ -1,0 +1,9 @@
+{
+  "id": "ternary-six",
+  "points": [5, 6, 7, 8, 9, 10],
+  "edges": [[5, 8], [6, 9], [7, 10]],
+  "dimension": 3,
+  "coefficient_bound": 2,
+  "minimum_gap": 1,
+  "expected": {"independent": 8, "pairwise": 6, "all_orders": 0}
+}
